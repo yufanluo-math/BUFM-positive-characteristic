@@ -1,0 +1,13 @@
+✔ [7102/7129] Built BUFM.SmallTorsion (3.8s)
+✔ [7105/7129] Built BUFM.Separating (3.9s)
+✔ [7111/7129] Built BUFM.Statements (4.0s)
+✔ [7113/7129] Built BUFM.FreeOrder (1.1s)
+⚠ [7115/7129] Built Challenge (1.4s)
+warning: Challenge.lean:92:8: declaration uses `sorry`
+warning: Challenge.lean:103:8: declaration uses `sorry`
+✔ [7118/7129] Built BUFM.Topology (1.8s)
+✔ [7120/7129] Built BUFM.RationalTest (1.3s)
+✔ [7122/7129] Built BUFM.UniformKernel (1.2s)
+✔ [7124/7129] Built BUFM (886ms)
+✔ [7127/7129] Built Solution (1.2s)
+Build completed successfully (7129 jobs).
