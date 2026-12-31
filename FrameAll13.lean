@@ -1,0 +1,23 @@
+import FrameFull13
+import FrameAll12
+
+
+
+
+set_option autoImplicit false
+set_option Elab.async false
+set_option maxHeartbeats 2100000000
+set_option maxRecDepth 65536
+
+run_cmd Lean.Elab.Command.liftCoreM <| FrameAll.generate "BUFM.CongruenceProof.BUFM.IntegralProof.BUFM.PositiveBG.chosen_from_marked_group
+BUFM.CongruenceProof.BUFM.IntegralProof.BUFM.PositiveBG.separated_away_from_marked_group
+BUFM.CongruenceProof.BUFM.IntegralProof.BUFM.PositiveBG.separated_chosen_from_marked_group
+BUFM.CongruenceProof.BUFM.IntegralProof.BUFM.PositiveBG.separated_torsion_from_marked_group
+BUFM.CongruenceProof.BUFM.IntegralProof.BUFM.PositiveBG.chosen_from_placewise
+BUFM.CongruenceProof.BUFM.IntegralProof.BUFM.PositiveBG.separated_away_from_placewise
+BUFM.CongruenceProof.BUFM.IntegralProof.BUFM.PositiveBG.separated_chosen_from_placewise
+BUFM.CongruenceProof.BUFM.IntegralProof.BUFM.PositiveBG.separated_torsion_from_placewise
+BUFM.PositiveBG.chosen_from_all_depths
+BUFM.PositiveBG.separated_away_from_all_depths
+BUFM.PositiveBG.separated_chosen_from_all_depths
+BUFM.PositiveBG.separated_torsion_from_all_depths"
