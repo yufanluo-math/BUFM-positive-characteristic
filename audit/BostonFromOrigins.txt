@@ -1,0 +1,4 @@
+'BUFM.Full.uniform_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BUFM.Full.of_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BUFM.Theorem13.via_origins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BUFM.Full.boston_conditional' depends on axioms: [propext, Classical.choice, Quot.sound]

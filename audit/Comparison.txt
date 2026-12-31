@@ -1,0 +1,146 @@
+parameter Λ BUFM.Primes.Marking.Ambient.Projection.LocalIndices.Roster.CMFactors.FullComponents.LocalFactors.LocalSupport.LocalLanglands.Family
+parameter hL BUFM.Jacquet.Transpose.GeometricTransferRest
+parameter hr BUFM.PositiveBG.SinglePlace.BaseChange.Satake.Cuspidal.LocalWD.Polar.FinitePairs.CMAttachment
+parameter A BUFM.PositiveBG.SinglePlace.Potential.FrobeniusPotential
+parameter g BUFM.PositiveBG.CharacterPair.TaylorAway
+parameter e BUFM.PositiveBG.RealCohomology.IntegralPencil.TaylorEvenAway
+conclusion BUFM.Theorem13.Statement
+@BUFM.PoleProof.Jacobi.Local.odd_local : ∀ {p : ℕ} [inst : Fact (Nat.Prime p)] {K : Type u_1} [inst_1 : Field K]
+  [inst_2 : NumberField K] {N : Type u_1} [inst_3 : Field N] [inst_4 : NumberField N] [inst_5 : Algebra K N]
+  (Q : BUFM.Reduction.FieldView K N),
+  BUFM.PositiveBG.Completions.RealBase K →
+    BUFM.Reduction.Nonreal N →
+      Module.finrank K N = 2 →
+        ∀ {D : BUFM.Dwork.Numbers} {ζ : N} (hz : IsPrimitiveRoot ζ D.m) {ι : Type u_1} [inst_6 : Fintype ι]
+          [inst_7 : DecidableEq ι] {e : ι ≃ BUFM.Dwork.Index D.r} {β : AlgebraicClosure K →+* ℂ}
+          (O : BUFM.Singular.Central.Orientation D.m (BUFM.Dwork.Fermat.Slots (BUFM.Dwork.Matching.labels D e)))
+          (Y :
+            BUFM.Singular.Central.Marking N D.m (Equiv.refl (BUFM.Dwork.Fermat.Slots (BUFM.Dwork.Matching.labels D e))))
+          {X₀ :
+            BUFM.PositiveBG.LinePaths.GeometricLine.Base.GeometricPoint.Meridians.ComplexPoints.Compass.Integral D.m
+              Y.W}
+          (T₀ :
+            BUFM.PositiveBG.LinePaths.GeometricLine.Base.GeometricPoint.IntegralLine.SeparateLevels.BettiCovers β X₀
+              Y.U.basis O p)
+          (o : Odd (D.m - 3 + 1)),
+          ¬p ∣ D.m →
+            BUFM.PoleProof.Fermat.oddExplicit Q hz O Y T₀ o →
+              ∀ (c : (T₀.levels o).Tower),
+                D.m ∣ p - 1 →
+                  ∀ {O' : Type u_1} [inst_8 : CommRing O'] [inst_9 : IsDomain O'] {ξ : O'ˣ} (hx : IsPrimitiveRoot ξ D.m)
+                    (d₀ : O' →+* ℚ_[p]),
+                    Function.Injective ⇑d₀ →
+                      ((BUFM.PositiveBG.CharacterPair.OddFrame.project Y.U
+                                (BUFM.PositiveBG.CharacterPair.oddIndex e)).ops
+                            hz).OneTurn →
+                        X₀.Acts
+                            ((BUFM.PositiveBG.CharacterPair.OddFrame.project Y.U
+                                    (BUFM.PositiveBG.CharacterPair.oddIndex e)).ops
+                                hz).circleMatrix →
+                          ∀ {V : BUFM.Curves.Valuation p} [inst_10 : CharZero V.D] (κ : ℤ_[p] →+* V.D),
+                            ∃ B,
+                              ∀ {H F : Type u_1} [inst_11 : Field H] [inst_12 : NumberField H] [inst_13 : Algebra K H]
+                                [inst_14 : Field F] [inst_15 : NumberField F] [inst_16 : Algebra K F]
+                                [inst_17 : Algebra H F] [inst_18 : Algebra N F] [inst_19 : IsScalarTower K H F]
+                                [inst_20 : IsScalarTower K N F] {t : H} {ht : t ^ D.m ≠ 1}
+                                {v₀ : BUFM.Reduction.FieldView K H},
+                                BUFM.PositiveBG.LinePaths.GeometricLine.Base.GeometricPoint.DiscPath.Close p B t →
+                                  ∀
+                                    (η :
+                                      BUFM.PositiveBG.LinePaths.GeometricLine.Base.GeometricPoint.IntegralLine.SeparateLevels.Between
+                                        v₀ t ht)
+                                    (Z₀ : BUFM.Reduction.FieldView H F),
+                                    BUFM.Reduction.FieldView.Rigidity.Constants Q v₀ Z₀ →
+                                      (∀ (C : BUFM.PositiveBG.SinglePlace.Hodge.TateFixed.Cp p)
+                                          (V :
+                                            BUFM.Dwork.DualPair.Integral.Diagonal.Ground.Projective.Relative
+                                              (BUFM.Dwork.Matching.labels D e) N),
+                                          V.C = BUFM.PoleProof.family ⋯ ⋯ N →
+                                            ∀ (j : F →+* BUFM.PositiveBG.SinglePlace.Hodge.TateFixed.A p),
+                                              ∃ τ,
+                                                (∀ (x : F), τ ((algebraMap F (AlgebraicClosure F)) x) = j x) ∧
+                                                  BUFM.PositiveBG.CharacterPair.IntegralStalk.pointHodge
+                                                    ((BUFM.PositiveBG.CharacterPair.OddFrame.project Y.U
+                                                          (BUFM.PositiveBG.CharacterPair.oddIndex e)).ops
+                                                      hz)
+                                                    ((c.stalk η).comp Z₀.emb) V ⋯ C τ) ∧
+                                        BUFM.PositiveBG.CharacterPair.IntegralStalk.pointSmooth
+                                            ((BUFM.PositiveBG.CharacterPair.OddFrame.project Y.U
+                                                  (BUFM.PositiveBG.CharacterPair.oddIndex e)).ops
+                                              hz)
+                                            ((c.stalk η).comp Z₀.emb) BUFM.PoleProof.Jacobi.Local.fixedModel
+                                            ((algebraMap H F) t) ∧
+                                          ∀ (r : BUFM.GK F →* GL ι V.D),
+                                            BUFM.PositiveBG.LinePaths.GeometricLine.Base.GeometricPoint.DiscPath.TowerAction.on_stalk
+                                                κ (BUFM.PoleProof.Jacobi.Local.odd_projector hz hx d₀ Y.projective)
+                                                ((c.stalk η).comp Z₀.emb) r →
+                                              BUFM.PositiveBG.AuxiliaryPrime.Crystals p e
+                                                  (BUFM.PositiveBG.SinglePlace.scalarExtension
+                                                    (BUFM.PositiveBG.Coefficient.base V) r) ∧
+                                                BUFM.PositiveBG.LinePaths.GeometricLine.Base.GeometricPoint.DiscPath.AtCrystal.good_stalk
+                                                  κ BUFM.PoleProof.Jacobi.Local.fixedFrobenii r
+'BUFM.PoleProof.Jacobi.Local.odd_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+@BUFM.PoleProof.Jacobi.Local.even_local : ∀ {p : ℕ} [inst : Fact (Nat.Prime p)] {K : Type u_1} [inst_1 : Field K]
+  [inst_2 : NumberField K] {E : Type u_1} [inst_3 : Field E] [inst_4 : CharZero E] [inst_5 : IsAlgClosed E] {m : ℕ}
+  [inst_6 : Fact (Nat.Prime m)],
+  BUFM.PositiveBG.Completions.RealBase K →
+    2 < m →
+      Odd m →
+        ∀
+          (O :
+            BUFM.Singular.Central.Orientation m
+              (BUFM.PositiveBG.RealCohomology.IntegralPencil.Circles.EvenFrame.Coordinates m))
+          (Y : BUFM.Singular.Central.EvenMarking m K) (o : Odd (m - 3 + 1))
+          (ht : BUFM.PositiveBG.SinglePlace.RootTrace m K),
+          ¬p ∣ m →
+            ∀
+              (Z :
+                BUFM.PositiveBG.LinePaths.GeometricLine.Base.GeometricPoint.IntegralLine.SeparateLevels.PencilCheck.Levels
+                  (BUFM.Singular.Central.Marking.reversal Y).L.j Y.U p),
+              BUFM.PoleProof.Fermat.evenExplicit O Y
+                  (BUFM.PositiveBG.LinePaths.GeometricLine.Base.GeometricPoint.IntegralLine.SeparateLevels.FiniteBettiCovers.betti
+                    O Z.cover o)
+                  o ht →
+                ∀
+                  (c :
+                    ((BUFM.PositiveBG.LinePaths.GeometricLine.Base.GeometricPoint.IntegralLine.SeparateLevels.FiniteBettiCovers.betti
+                            O Z.cover o).levels
+                        o).Tower)
+                  (hs : m ∣ p - 1) {n : ℕ},
+                  Even n →
+                    n + 2 < m →
+                      ∀ (f : ℚ_[p] →+* E) (j : AlgebraicClosure K →+* E),
+                        BUFM.PositiveBG.RealCohomology.IntegralPencil.Circles.FermatDisc
+                            ((BUFM.Singular.Central.Marking.reversal Y).ranked ⋯) Y.U.matrix →
+                          ∀ {J : Type u_1} [inst_7 : Fintype J] [inst_8 : LinearOrder J] {V : BUFM.Curves.Valuation p}
+                            [inst_9 : CharZero V.D] (κ : ℤ_[p] →+* V.D),
+                            let R :=
+                              BUFM.PoleProof.Ordinary.rational_cut (BUFM.Singular.Central.Marking.reversal Y).betti f hs
+                                ⋯ ⋯ n;
+                            ∃ B,
+                              ∀ {H : Type u_1} [inst_10 : Field H] [inst_11 : NumberField H] [inst_12 : Algebra K H]
+                                {t : H} {h₀ : t ^ m ≠ 1} {w : BUFM.Reduction.FieldView K H},
+                                BUFM.PositiveBG.LinePaths.GeometricLine.Base.GeometricPoint.DiscPath.Close p B t →
+                                  ∀
+                                    (η :
+                                      BUFM.PositiveBG.LinePaths.GeometricLine.Base.GeometricPoint.IntegralLine.SeparateLevels.Between
+                                        w t h₀),
+                                    (∀ (v : ↑(BUFM.Reduction.atPrime H p)),
+                                        BUFM.PositiveBG.RealCohomology.IntegralPencil.PrimeAction.pointCompletion
+                                          (c.stalk η) BUFM.PoleProof.Jacobi.Local.fixedModel v) ∧
+                                      ∀ (r : BUFM.GK H →* GL J V.D),
+                                        BUFM.PositiveBG.LinePaths.GeometricLine.Base.GeometricPoint.DiscPath.TowerAction.on_stalk
+                                            κ R (c.stalk η) r →
+                                          BUFM.PositiveBG.LinePaths.GeometricLine.Base.GeometricPoint.DiscPath.AtCrystal.good_stalk
+                                            κ BUFM.PoleProof.Jacobi.Local.fixedFrobenii r
+'BUFM.PoleProof.Jacobi.Local.even_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+@BUFM.PositiveBG.AtCoefficient.FlagCriterion.crystals_iff : ∀ {p : ℕ} [inst : Fact (Nat.Prime p)]
+  {D : BUFM.Dwork.Numbers} {K : Type u_1} [inst_1 : Field K] [inst_2 : NumberField K] {V : BUFM.Curves.Valuation p}
+  [inst_3 : CharZero V.D] {J : Type u_1} [inst_4 : Fintype J] [inst_5 : LinearOrder J],
+  (ℤ_[p] →+* V.D) →
+    ∀ (r : BUFM.GK K →* GL J V.D) (e : J ≃ BUFM.Dwork.Index D.r),
+      D.m ∣ p - 1 →
+        (BUFM.PositiveBG.AuxiliaryPrime.Crystals p e
+            (BUFM.PositiveBG.SinglePlace.scalarExtension (BUFM.PositiveBG.Coefficient.base V) r) ↔
+          BUFM.PositiveBG.Crystalline.Rational.Completion.hasLines (BUFM.PositiveBG.Coefficient.base V) r)
+'BUFM.PositiveBG.AtCoefficient.FlagCriterion.crystals_iff' depends on axioms: [propext, Classical.choice, Quot.sound]

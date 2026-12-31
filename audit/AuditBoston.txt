@@ -1,0 +1,55 @@
+Input 1 (Λ) BUFM.Primes.Marking.Ambient.Projection.LocalIndices.Roster.CMFactors.FullComponents.LocalFactors.LocalSupport.LocalLanglands.Family
+Input 2 (hL) BUFM.Jacquet.Transpose.GeometricTransferRest
+Input 3 (hr) BUFM.PositiveBG.SinglePlace.BaseChange.Satake.Cuspidal.LocalWD.Polar.FinitePairs.CMAttachment
+Input 4 (A) BUFM.PositiveBG.SinglePlace.Potential.FrobeniusPotential
+Input 5 (g) BUFM.PositiveBG.CharacterPair.TaylorAway
+Input 6 (e) BUFM.PositiveBG.RealCohomology.IntegralPencil.TaylorEvenAway
+Six inputs imply BUFM.Theorem13.Statement. Adding BUFM.Full.ArithmeticTest implies BUFM.Full.Boston.
+Checked BUFM.Theorem13.via_origins
+Checked BUFM.Full.boston_conditional
+Checked BUFM.Full.uniform_kernel
+Checked BUFM.Full.of_tests
+Checked BUFM.PoleProof.Jacobi.Local.odd_local
+Checked BUFM.PoleProof.Jacobi.Local.even_local
+Checked BUFM.PositiveBG.AtCoefficient.FlagCriterion.crystals_iff
+Checked BUFM.Theorem13.Direct.prime_test_iff
+Axioms in the union of these proofs: [propext, Quot.sound, Classical.choice]
+def BUFM.Theorem13.Statement.{u, v} : Prop :=
+∀ (K : Type u) [inst : Field K] [inst_1 : NumberField K] (p : ℕ) [inst_2 : Fact (Nat.Prime p)]
+  (S : Set (BUFM.Theorem13.Prime K)),
+  S.Finite →
+    BUFM.Theorem13.away S p →
+      ∀ (A : Type v) [inst_3 : CommRing A] [inst_4 : IsLocalRing A] [inst_5 : IsNoetherianRing A]
+        [inst_6 : IsAdicComplete (IsLocalRing.maximalIdeal A) A] [inst_7 : Finite (IsLocalRing.ResidueField A)]
+        [inst_8 : CharP (IsLocalRing.ResidueField A) p],
+        ringChar A ≠ 0 →
+          ∀ (n : ℕ), 1 ≤ n → ∀ (ρ : BUFM.Theorem13.GKS S →* BUFM.GLn n A), Continuous ⇑ρ → (Set.range ⇑ρ).Finite
+def BUFM.Full.ArithmeticTest.{u} : Prop :=
+∀ (K : Type u) [inst : Field K] [inst_1 : NumberField K] (p : ℕ) [inst_2 : Fact (Nat.Prime p)]
+  (S : Set (BUFM.Theorem13.Prime K)),
+  S.Finite → BUFM.Theorem13.away S p → BUFM.Full.RationalTest (BUFM.Theorem13.GKS S) p
+def BUFM.Full.RationalTest.{u} : (G : Type u) →
+  [inst : Group G] → [inst : TopologicalSpace G] → (p : ℕ) → [inst : Fact (Nat.Prime p)] → Prop :=
+fun G [Group G] [TopologicalSpace G] p [Fact (Nat.Prime p)] =>
+  ∀ (ι : Type) [inst_3 : Fintype ι] [inst_4 : DecidableEq ι] (r : G →* GL ι ℚ_[p]),
+    Continuous ⇑r → (Set.range ⇑r).Finite
+def BUFM.Full.Boston.{u, v} : Prop :=
+∀ (K : Type u) [inst : Field K] [inst_1 : NumberField K] (p : ℕ) [inst_2 : Fact (Nat.Prime p)]
+  (S : Set (BUFM.Theorem13.Prime K)),
+  S.Finite →
+    BUFM.Theorem13.away S p →
+      ∀ (A : Type v) [inst_3 : CommRing A] [inst_4 : IsLocalRing A] [inst_5 : IsNoetherianRing A]
+        [inst_6 : IsAdicComplete (IsLocalRing.maximalIdeal A) A] [inst_7 : Finite (IsLocalRing.ResidueField A)]
+        [inst_8 : CharP (IsLocalRing.ResidueField A) p] (n : ℕ),
+        1 ≤ n → ∀ (ρ : BUFM.Theorem13.GKS S →* BUFM.GLn n A), Continuous ⇑ρ → (Set.range ⇑ρ).Finite
+@BUFM.Full.uniform_kernel : ∀ {p : ℕ} [inst : Fact (Nat.Prime p)] {G : Type u_1} [inst_1 : Group G]
+  [inst_2 : TopologicalSpace G] [inst_3 : IsTopologicalGroup G],
+  BUFM.Full.RationalTest G p →
+    ∀ (A : Type u_2) [inst : CommRing A] [inst_4 : IsLocalRing A] [inst_5 : IsNoetherianRing A]
+      [inst_6 : IsAdicComplete (IsLocalRing.maximalIdeal A) A] [inst_7 : Finite (IsLocalRing.ResidueField A)]
+      [inst_8 : CharP (IsLocalRing.ResidueField A) p],
+      ∃ e,
+        2 ≤ e ∧
+          ∀ (n : ℕ) (r : G →* BUFM.GLn n A),
+            BUFM.AdicContinuous r → BUFM.Reduction.congruence r (Ideal.span {↑p ^ e}) = r.ker
+BUFM.Full.of_tests : BUFM.Theorem13.Statement → BUFM.Full.ArithmeticTest → BUFM.Full.Boston
