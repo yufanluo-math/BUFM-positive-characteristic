@@ -1,0 +1,192 @@
+import CoreBatch00366
+import Mathlib.Order.Interval.Finset.Basic
+import Mathlib.LinearAlgebra.Matrix.Transvection
+
+
+
+
+
+/-! # Standard partial flags and their simple reflections -/
+set_option autoImplicit false
+set_option Elab.async false
+noncomputable section
+namespace BUFM.Primes.Marking.Ambient.Projection.LocalIndices.Roster.CMFactors.FullComponents.LocalFactors.LocalSupport.LocalLanglands.Journal.PartialFlags
+open Matrix Control.Steinberg Jacquet.Rect
+open scoped Matrix Classical
+universe u
+set_option maxHeartbeats 1300000
+variable {ι E K : Type u} [Fintype ι] [LinearOrder ι] [Field E] [Field K]
+
+/-- The standard lower block parabolic for a coarsening of the ordered flag. -/
+def parabolic (E : Type u) [Field E] (d : ι → ι) : Subgroup (GL ι E) where
+  carrier := {g | g.val.BlockTriangular (fun i ↦ OrderDual.toDual (d i))}
+  one_mem' := Matrix.blockTriangular_one
+  mul_mem' := fun {_ _} hx hy ↦ Matrix.BlockTriangular.mul hx hy
+  inv_mem' := by
+    intro g hg
+    letI := g.invertible
+    change g.inv.BlockTriangular (fun i ↦ OrderDual.toDual (d i))
+    rw [← Matrix.inv_eq_left_inv g.inv_val]
+    exact Matrix.blockTriangular_inv_of_blockTriangular hg
+
+theorem parabolic_iff {d : ι → ι} {g : GL ι E} :
+    g ∈ parabolic E d ↔ ∀ i j, d i < d j → g.val i j = 0 :=
+  ⟨fun h _ _ hj ↦ h hj, fun h _ _ hj ↦ h _ _ hj⟩
+
+theorem contains {d : ι → ι} (hd : Monotone d) :
+    lower ι E ≤ parabolic E d :=
+  fun _ h ↦ parabolic_iff.mpr fun i j hij ↦ lower_iff.mp h i j (hd.reflect_lt hij)
+
+theorem contains_step {d : ι → ι} (hd : Monotone d) (hn : ¬ Function.Injective d) :
+    ∃ s ∈ steps ι E, s ∈ parabolic E d := by
+  letI : LocallyFiniteOrder ι := Fintype.toLocallyFiniteOrder
+  have hw : ¬ StrictMono d := fun h ↦ hn h.injective
+  rw [strictMono_iff_forall_covBy] at hw
+  push_neg at hw
+  obtain ⟨i,j,hij,hji⟩ := hw
+  have he : d i = d j := le_antisymm (hd hij.lt.le) hji
+  refine ⟨_,⟨i,j,hij,rfl⟩,parabolic_iff.mpr ?_⟩
+  intro a b hab
+  have h : d ((Equiv.swap i j) b) = d b := by
+    by_cases hi : b = i
+    · simpa [hi] using he.symm
+    by_cases hj : b = j
+    · simpa [hj] using he
+    rw [Equiv.swap_apply_of_ne_of_ne hi hj]
+  change (if a = Equiv.swap i j b then (1 : E) else 0) = 0
+  exact if_neg fun h' ↦ hab.ne ((congrArg d h').trans h)
+
+def erase (i j x : ι) : ι := if x = j then i else x
+
+variable {i j : ι}
+
+omit [Fintype ι] in
+theorem erase_mono (h : i ⋖ j) : Monotone (erase i j) := by
+  intro x y hxy
+  rcases hxy.eq_or_lt with rfl | hxy
+  · exact le_rfl
+  by_cases hx : x = j
+  · subst x
+    simpa [erase,hxy.ne'] using h.lt.le.trans hxy.le
+  by_cases hy : y = j
+  · subst y
+    simpa [erase,hx] using h.le_of_lt hxy
+  simpa [erase,hx,hy] using hxy.le
+
+omit [Fintype ι] in
+theorem erase_proper (h : i ⋖ j) : ¬ Function.Injective (erase i j) :=
+  fun e ↦ h.lt.ne (e (show erase i j i = erase i j j from by simp [erase,h.lt.ne]))
+
+theorem erase_entry (h : i ⋖ j) {g : GL ι E} (hg : g ∈ parabolic E (erase i j))
+    {a b : ι} (hab : a < b) (hne : ¬ (a = i ∧ b = j)) : g.val a b = 0 := by
+  apply parabolic_iff.mp hg
+  by_cases hb : b = j
+  · subst b
+    simpa [erase,hab.ne] using lt_of_le_of_ne (h.le_of_lt hab) (fun ha ↦ hne ⟨ha,rfl⟩)
+  by_cases ha : a = j
+  · subst a
+    simpa [erase,hb] using h.lt.trans hab
+  simpa [erase,ha,hb] using hab
+
+
+/-- Elementary lower column operation on the two adjacent columns. -/
+def clearColumn (h : i ⋖ j) (c : E) : GL ι E :=
+  GeneralLinearGroup.mkOfDetNeZero (transvection j i c)
+    (by rw [Matrix.det_transvection_of_ne _ _ h.lt.ne']; exact one_ne_zero)
+
+theorem clear_lower (h : i ⋖ j) (c : E) : clearColumn h c ∈ lower ι E := by
+  refine lower_iff.mpr fun a b hab ↦ ?_
+  change transvection j i c a b = 0
+  rw [transvection,add_apply,Matrix.one_apply,if_neg hab.ne,zero_add]
+  rw [stdBasisMatrix,of_apply]
+  apply if_neg
+  rintro ⟨rfl,rfl⟩
+  exact h.lt.asymm hab
+
+theorem pivot (h : i ⋖ j) {g : GL ι E} (hg : g ∈ parabolic E (erase i j))
+    (hne : g.val i j ≠ 0) :
+    g * clearColumn h (-g.val i i / g.val i j) * weyl ι E (Equiv.swap i j)
+      ∈ lower ι E := by
+  let c := -g.val i i / g.val i j
+  refine lower_iff.mpr fun a b hab ↦ ?_
+  change ((g.val * transvection j i c) * Pattern.perm (Equiv.swap i j) : Matrix ι ι E) a b = 0
+  rw [Pattern.perm_apply]
+  by_cases hb : b = j
+  · subst b
+    rw [Equiv.swap_apply_right,mul_transvection_apply_same]
+    rcases (h.le_of_lt hab).eq_or_lt with h' | h'
+    · subst a
+      rw [show c * g.val i j = - g.val i i from div_mul_cancel₀ _ hne,add_neg_cancel]
+    rw [erase_entry h hg h' (fun e ↦ h'.ne e.1),
+      erase_entry h hg hab (fun e ↦ h'.ne e.1),mul_zero,add_zero]
+  by_cases hi : b = i
+  · subst b
+    rw [Equiv.swap_apply_left,mul_transvection_apply_of_ne _ _ _ _ h.lt.ne']
+    exact erase_entry h hg (hab.trans h.lt) (fun e ↦ hab.ne e.1)
+  rw [Equiv.swap_apply_of_ne_of_ne hi hb,mul_transvection_apply_of_ne _ _ _ _ hi]
+  exact erase_entry h hg hab (fun e ↦ hb e.2)
+
+/-- Every element of the one-step partial flag stabilizer lies in
+the subgroup generated by the lower Borel and the adjacent swap. -/
+theorem generated (h : i ⋖ j) :
+    parabolic E (erase i j) ≤
+      Subgroup.closure (insert (weyl ι E (Equiv.swap i j)) (lower ι E : Set (GL ι E))) := by
+  let s := weyl ι E (Equiv.swap i j)
+  let H := Subgroup.closure (insert s (lower ι E : Set (GL ι E)))
+  have hb : lower ι E ≤ H := fun _ h' ↦ Subgroup.subset_closure (Set.mem_insert_of_mem _ h')
+  have hs : s ∈ H := Subgroup.subset_closure (Set.mem_insert _ _)
+  intro g hg
+  by_cases hzero : g.val i j = 0
+  · apply hb
+    refine lower_iff.mpr fun a b hab ↦ ?_
+    by_cases h' : a = i ∧ b = j
+    · rw [h'.1,h'.2,hzero]
+    exact erase_entry h hg hab h'
+  have hp := hb (pivot h hg hzero)
+  have ht := H.mul_mem (H.mul_mem hp (H.inv_mem hs))
+    (H.inv_mem (hb (clear_lower h (-g.val i i / g.val i j))))
+  simp only [s,mul_inv_cancel_right] at ht
+  exact ht
+
+variable [TopologicalSpace (GL ι E)]
+
+/-- Pullback along the complete-to-partial flag projection, in the
+right translation convention. -/
+def inflate (E K : Type u) [Field E] [Field K] [TopologicalSpace (GL ι E)]
+    {d : ι → ι} (hd : Monotone d) :
+    flags (parabolic E d) K →ₗ[K] flags (lower ι E) K where
+  toFun f := ⟨f.val,fun x ↦ f.property.1 ⟨x.val,contains hd x.property⟩,f.property.2⟩
+  map_add' _ _ := rfl
+  map_smul' _ _ := rfl
+
+abbrev Coarser (ι : Type u) [LinearOrder ι] :=
+  {d : ι → ι // Monotone d ∧ ¬ Function.Injective d}
+
+/-- Sum of the images of pullbacks from every strictly coarser standard flag. -/
+def denominator (ι E K : Type u) [LinearOrder ι] [Fintype ι] [Field E] [Field K]
+    [TopologicalSpace (GL ι E)] : Submodule K (flags (lower ι E) K) :=
+  ⨆ d : Coarser ι, LinearMap.range (inflate E K d.property.1)
+
+theorem denominator_eq :
+    denominator ι E K = Jacquet.Rect.forget (lower ι E) (steps ι E) K := by
+  apply le_antisymm
+  · refine iSup_le fun d ↦ ?_
+    rintro _ ⟨f,rfl⟩
+    obtain ⟨s,hs,hp⟩ := contains_step (E:=E) d.property.1 d.property.2
+    refine Submodule.subset_span ⟨s,hs,fun g ↦ ?_⟩
+    change f.val (s*g) = f.val g
+    simpa using f.property.1 ⟨s,hp⟩ g
+  apply Submodule.span_le.mpr
+  rintro x ⟨_,⟨i,j,hij,rfl⟩,hx⟩
+  let d : Coarser ι := ⟨erase i j,erase_mono hij,erase_proper hij⟩
+  apply le_iSup (fun t : Coarser ι ↦ LinearMap.range (inflate E K t.property.1)) d
+  refine ⟨⟨x.val,?_,x.property.2⟩,rfl⟩
+  intro g a
+  rw [MonoidHom.one_apply,one_mul]
+  exact fixed_closure (x:=x) _ hx g.val (generated hij g.property) a
+
+end BUFM.Primes.Marking.Ambient.Projection.LocalIndices.Roster.CMFactors.FullComponents.LocalFactors.LocalSupport.LocalLanglands.Journal.PartialFlags
+end
+#print axioms BUFM.Primes.Marking.Ambient.Projection.LocalIndices.Roster.CMFactors.FullComponents.LocalFactors.LocalSupport.LocalLanglands.Journal.PartialFlags.contains_step
+#print axioms BUFM.Primes.Marking.Ambient.Projection.LocalIndices.Roster.CMFactors.FullComponents.LocalFactors.LocalSupport.LocalLanglands.Journal.PartialFlags.erase_entry
+#print axioms BUFM.Primes.Marking.Ambient.Projection.LocalIndices.Roster.CMFactors.FullComponents.LocalFactors.LocalSupport.LocalLanglands.Journal.PartialFlags.denominator_eq
