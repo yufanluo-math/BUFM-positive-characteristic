@@ -1,0 +1,13 @@
+The LC files bearing the LANA Project copyright adapt parts of the local-class-field-theory project.
+Copyright (c) 2026 LANA Project. Apache License, Version 2.0. See LICENSE.
+Changes include the port to Lean 4.19.0, reworked arguments, module names and imports,
+proofs of prerequisites and the connection with normalized finite symbols in BUFM.
+The adaptations of mathlib proofs include source acknowledgements in the corresponding files.
+The current work additionally supplies proofs of the normal basis lemma, existence
+of extensions of finite fields, and comparison of valuation rings, Frobenius and field views.
+
+Adapted Mathlib material includes Hilbert 90 in CoreBatch10080.lean
+(Copyright (c) 2023 Amelia Livingston) and the Witt vector development in
+CoreBatch10711.lean (Copyright (c) 2022 Robert Y. Lewis, authors Robert Y. Lewis
+and Heather Macbeth). The adaptations use project-specific namespaces, imports
+and proof changes. The original notices are preserved in the sources.
