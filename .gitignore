@@ -1,0 +1,10 @@
+.lake/
+.lake-home/
+.DS_Store
+*.olean
+*.ilean
+*.trace
+*.olean.*
+*.ir
+*.c.o
+*.log
