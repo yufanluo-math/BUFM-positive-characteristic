@@ -1,0 +1,117 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: "v0.4"
+
+project:
+  name: "Uniform detection of kernels and Boston’s unramified Fontaine–Mazur conjecture"
+  description: >-
+    Suppose every continuous finite-dimensional representation of a topological
+    group G over Q_p has finite image. For every complete Noetherian commutative
+    local ring A with finite residue field of characteristic p, there is a single
+    a ≥ 2 such that reduction modulo p^a preserves the kernel of every continuous
+    representation of G over A in every finite rank. For Galois groups of number
+    fields unramified outside finite sets of primes away from p, this gives
+    Boston’s conjecture over all pro-p rings from its positive-characteristic
+    case and the rational p-adic case of the unramified Fontaine–Mazur conjecture.
+  authors: ["Yufan Luo"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Yufan Luo"]
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11F80", "11R32"]
+
+sources:
+  - title: "Boston’s unramified Fontaine–Mazur conjecture for positive characteristic coefficients"
+    authors: ["Yufan Luo"]
+    type: "paper"
+    location: "Section 16, Lemma 16.2 and the proof of Corollary 1.4, December 2026 revision"
+    relationship: "formalizes"
+    author_endorsement: "participated"
+    note: >-
+      The source is the author’s manuscript. The lemma and its proof were
+      developed alongside the Lean argument.
+      Theorem 1.3 is an explicit premise of the arithmetic application.
+  - title: "Remarks on the Boston’s unramified Fontaine–Mazur conjecture"
+    authors: ["Yufan Luo"]
+    id: "doi:10.1016/j.jnt.2025.09.019"
+    location: "Journal of Number Theory 281 (2026), 96–109"
+    type: "paper"
+    relationship: "background"
+    note: "Earlier coefficient reductions for Boston’s conjecture."
+
+related_formalizations:
+  - id: "https://github.com/yufanluo-math/BUFM-positive-characteristic/tree/lean419"
+    relationship: "adapts"
+    note: >-
+      The lean419 branch of this project contains the earlier implementation
+      of the kernel argument and a separate conditional proof of Theorem 1.3.
+      This branch adapts the kernel argument to Lean 4.37.1 and Mathlib alone.
+      It does not import the earlier proof.
+
+status:
+  scope: >-
+    The two compared results are a uniform kernel lemma and a conditional
+    implication over all number fields and all ranks. This branch assumes
+    both the positive-characteristic theorem and the rational p-adic case
+    in the implication. It proves neither of those hypotheses. It does not
+    claim a proof of the converse implication for algebraic-closure coefficients.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6"]
+      framework: "Codex"
+      tool_setup: >-
+        Interactive development with Lean, Lake, Mathlib, local proof scripts,
+        declaration and axiom inspection, and comparison of theorem statements.
+      cost:
+        wall_time: "not tracked separately"
+        spend_usd: "not tracked"
+        hardware: "local Apple silicon computer"
+      prompting_notes: >-
+        The author specified the coefficient problem and the intended scope,
+        requested a Lean verification with explicit hypotheses, and asked
+        for a self-contained comparison project.
+  spend_usd: "not tracked"
+  notes: >-
+    Yufan Luo directed the project, supplied the manuscript and set the
+    mathematical objectives. ChatGPT and Codex assisted in devising the proof,
+    writing and revising the exposition, producing the Lean code and testing it.
+    The agent wrote the port and the project documentation.
+
+fidelity:
+  divergences: >-
+    The kernel statement also allows rank zero. RationalTest uses arbitrary
+    finite index types in Type. In the arithmetic application the rational
+    test replaces the stronger algebraic-closure hypothesis of Corollary 1.4.
+    Only the direction yielding Boston’s conjecture is proved here. The
+    exponent is existential, with a choice made by stabilization of annihilators.
+
+review:
+  status: "unchecked"
+  reviewers: []
+  notes: >-
+    The development has undergone automated build and statement checks.
+    No independent mathematical review or registry decision is claimed.
+    The priority of the uniform kernel formulation has not been established.
+
+alignment:
+  namespace: "BUFM"
+  statements:
+    - source: "Lemma 16.2"
+      lean: "BUFM.uniform_kernel"
+      module: "Solution"
+      status: "proved"
+      note: "The exponent precedes both the rank and the representation."
+    - source: "Corollary 1.4, implication to Conjecture 1.2"
+      lean: "BUFM.of_tests"
+      module: "Solution"
+      status: "proved"
+      note: "PositiveCase and RationalCase are explicit hypotheses."
+
+acknowledgements: >-
+  Lean and Mathlib contributors, the Palomar template authors for the
+  comparison script and project layout, and the developers of the proof checkers.
