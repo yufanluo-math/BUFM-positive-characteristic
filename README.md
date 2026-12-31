@@ -1,6 +1,8 @@
 # Boston’s unramified Fontaine–Mazur conjecture for positive characteristic coefficients
 
-**Yufan Luo**
+**Yufan Luo** · [Hexagon 2612.13189v1](https://hexagonmath.org/2612.13189v1) · [PDF](https://hexagonmath.org/pdf/2612.13189v1)
+
+[Theorem 1.3](https://hexagonmath.org/pdf/2612.13189v1#page=2) · [Conditional Lean verification](https://hexagonmath.org/pdf/2612.13189v1#page=8) · [Lemma 16.2](https://hexagonmath.org/pdf/2612.13189v1#page=80) · [Proof of Corollary 1.4](https://hexagonmath.org/pdf/2612.13189v1#page=81)
 
 ## Theorem 1.3
 

@@ -24,7 +24,8 @@ sources:
   - title: "Boston’s unramified Fontaine–Mazur conjecture for positive characteristic coefficients"
     authors: ["Yufan Luo"]
     type: "paper"
-    location: "Section 16, Lemma 16.2 and the proof of Corollary 1.4, December 2026 revision"
+    id: "https://hexagonmath.org/2612.13189v1"
+    location: "Section 16, Lemma 16.2 and the proof of Corollary 1.4, version 1"
     relationship: "formalizes"
     author_endorsement: "participated"
     note: >-
