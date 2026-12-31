@@ -1,0 +1,98 @@
+import CoreBatch19336
+
+
+
+
+open Lean HypothesisTransfer
+set_option maxHeartbeats 2000000000
+set_option maxRecDepth 65000
+set_option Elab.async false
+
+run_cmd Lean.Elab.Command.liftCoreM do
+  let replacements := #[
+    ("BUFM.Primes.Marking.Ambient.Projection.DefiniteCatalogue.Ready", "BUFM.Primes.Marking.Ambient.Projection.DefiniteCatalogue.GlobalReady"),
+    ("BUFM.Primes.Marking.Ambient.Projection.DefiniteCatalogue.Ready.shifted", "BUFM.Primes.Marking.Ambient.Projection.DefiniteCatalogue.GlobalReady.shifted"),
+    ("BUFM.Primes.Marking.Ambient.Projection.DefiniteCatalogue.Ready.inverse", "BUFM.Primes.Marking.Ambient.Projection.DefiniteCatalogue.GlobalReady.inverse"),
+    ("BUFM.FrameFull.BUFM.Primes.Marking.Ambient.Projection.DefiniteCatalogue.levels", "BUFM.Torsion.BUFM.FrameFull.BUFM.Primes.Marking.Ambient.Projection.DefiniteCatalogue.levels"),
+    ("BUFM.FrameFull.BUFM.Primes.Marking.Ambient.Projection.DefiniteCatalogue.adeles.levels_via_control", "BUFM.Torsion.BUFM.FrameFull.BUFM.Primes.Marking.Ambient.Projection.DefiniteCatalogue.adeles.levels_via_control"),
+    ("BUFM.FrameFull.BUFM.Primes.Marking.Ambient.Projection.DefiniteCatalogue.definite", "BUFM.Torsion.BUFM.FrameFull.BUFM.Primes.Marking.Ambient.Projection.DefiniteCatalogue.definite"),
+    ("BUFM.FrameFull.BUFM.Primes.Marking.Ambient.Projection.DefiniteCatalogue.restricted", "BUFM.Primes.Marking.Ambient.Projection.DefiniteCatalogue.GlobalRestricted"),
+    ("BUFM.FrameFull.BUFM.Primes.Marking.Ambient.Projection.DefiniteCatalogue.restricted.adeles", "BUFM.Primes.Marking.Ambient.Projection.DefiniteCatalogue.GlobalRestricted.adeles"),
+    ("BUFM.FrameFull.BUFM.Primes.Marking.Ambient.Projection.DefiniteCatalogue.definite.restricted", "BUFM.Primes.Marking.Ambient.Projection.DefiniteCatalogue.definite.global"),
+    ("BUFM.Theorem13.via_potential.part9", "BUFM.Further.BUFM.Theorem13.via_potential.part9"),
+    ("BUFM.PositiveBG.SinglePlace.BaseChange.Packets.strongChange", "BUFM.PositiveBG.AfterPotential.Ready"),
+    ("BUFM.PositiveBG.SinglePlace.BaseChange.Packets.cyclic", "BUFM.PositiveBG.AfterPotential.Ready.apply"),
+    ("BUFM.PositiveBG.SinglePlace.BaseChange.Satake.Catalogue.Operations", "BUFM.PositiveBG.AfterPotential.Operations"),
+    ("BUFM.PositiveBG.SinglePlace.BaseChange.Satake.Catalogue.twists", "BUFM.PositiveBG.AfterPotential.twists"),
+    ("BUFM.PositiveBG.SinglePlace.BaseChange.Satake.Catalogue.quadratic", "BUFM.PositiveBG.AfterPotential.quadratic"),
+    ("BUFM.PositiveBG.SinglePlace.BaseChange.Satake.Catalogue.cyclic", "BUFM.PositiveBG.AfterPotential.supports"),
+    ("BUFM.PositiveBG.SinglePlace.BaseChange.Satake.Catalogue.WeakOperations", "BUFM.PositiveBG.AfterPotential.Weak"),
+    ("BUFM.FrameFull.BUFM.PositiveBG.SinglePlace.BaseChange.Satake.Catalogue.WeakOperations.strong", "BUFM.PositiveBG.AfterPotential.Weak.strong")]
+  let src := #[
+    "BUFM.FrameFull.BUFM.Primes.Marking.Ambient.Projection.DefiniteCatalogue.cuspidalPlaces",
+    "BUFM.FrameFull.BUFM.Primes.Marking.Ambient.Projection.DefiniteCatalogue.localComparisons",
+    "BUFM.FrameFull.BUFM.Primes.Marking.Ambient.Projection.DefiniteCatalogue.cuspidalPlaces.localComparisons",
+    "BUFM.Primes.Marking.Ambient.Projection.Transfer.shift_at",
+    "BUFM.Primes.Marking.Ambient.Projection.LocalIndices.Roster.primaryLocal.apply",
+    "BUFM.Primes.Marking.Ambient.Projection.LocalIndices.Roster.LocalComparisons.sites",
+    "BUFM.Primes.Marking.Ambient.Projection.LocalIndices.Roster.AtPlaces.roster",
+    "BUFM.FrameFull.BUFM.Primes.Marking.Ambient.Projection.DefiniteCatalogue.localComparisons.definite",
+    "BUFM.FrameFull.BUFM.Primes.Marking.Ambient.Projection.DefiniteCatalogue.singleConstituents",
+    "BUFM.FrameFull.BUFM.Primes.Marking.Ambient.Projection.DefiniteCatalogue.singleConstituents.cuspidalPlaces",
+    "BUFM.FrameFull.BUFM.Primes.Marking.Ambient.Projection.DefiniteCatalogue.spectral.constituents",
+    "BUFM.Theorem13.via_potential.part10",
+    "BUFM.Theorem13.via_potential.part11",
+    "BUFM.Theorem13.via_potential.part12",
+    "BUFM.Theorem13.via_potential.part13",
+    "BUFM.Theorem13.via_potential.part14",
+    "BUFM.Theorem13.via_potential.part15",
+    "BUFM.Theorem13.via_potential.part16",
+    "BUFM.Theorem13.via_potential.part17",
+    "BUFM.Theorem13.via_potential.part18",
+    "BUFM.Theorem13.via_potential.part19",
+    "BUFM.Theorem13.via_potential.part20",
+    "BUFM.Theorem13.via_potential.part21",
+    "BUFM.Theorem13.via_potential.part22",
+    "BUFM.Theorem13.via_potential.part23",
+    "BUFM.Theorem13.via_potential.part24",
+    "BUFM.Theorem13.via_potential.part25",
+    "BUFM.Theorem13.via_potential.part26",
+    "BUFM.Theorem13.via_potential.part27",
+    "BUFM.Theorem13.via_potential.part28",
+    "BUFM.Theorem13.via_potential.part29",
+    "BUFM.Theorem13.via_potential.part30",
+    "BUFM.Theorem13.via_potential.part31",
+    "BUFM.Theorem13.via_potential.part32",
+    "BUFM.Theorem13.via_potential.part33",
+    "BUFM.Theorem13.via_potential.part34",
+    "BUFM.Theorem13.via_potential.part35",
+    "BUFM.Theorem13.via_potential.part36",
+    "BUFM.Theorem13.via_potential.part37",
+    "BUFM.Theorem13.via_potential.part38",
+    "BUFM.Theorem13.via_potential.part39",
+    "BUFM.Theorem13.via_potential.part40",
+    "BUFM.Theorem13.via_potential.part41",
+    "BUFM.Theorem13.via_potential.part42",
+    "BUFM.Theorem13.via_potential.part43",
+    "BUFM.Theorem13.via_potential.part44",
+    "BUFM.Theorem13.via_potential.part45",
+    "BUFM.Theorem13.via_potential.part46",
+    "BUFM.Theorem13.via_potential.part47",
+    "BUFM.Theorem13.via_potential.part48",
+    "BUFM.Theorem13.via_potential.part49",
+    "BUFM.Theorem13.via_potential.part50",
+    "BUFM.Theorem13.via_potential.part51",
+    "BUFM.Theorem13.via_potential.part52",
+    "BUFM.Theorem13.via_potential.part53",
+    "BUFM.Theorem13.via_potential.part54",
+    "BUFM.Theorem13.via_potential.part55",
+    "BUFM.Theorem13.via_potential.part56",
+    "BUFM.Theorem13.via_potential.part57",
+    "BUFM.Theorem13.via_potential.part58",
+    "BUFM.Theorem13.via_potential.part59",
+    "BUFM.Theorem13.via_potential.part60",
+    "BUFM.Theorem13.via_potential.part61",
+    "BUFM.Theorem13.via_potential.part62"]
+  let fixed := replacements.map fun (x,y) ↦ (x.toName,y.toName)
+  let _ ← Propagate.build (`BUFM.Relay ++ ·) fixed (src.map String.toName)
+
